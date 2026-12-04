@@ -73,6 +73,7 @@ build() {
     -G Ninja
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_INSTALL_PREFIX=/usr
+    -D BUILD_TESTING=OFF
     -W no-dev
   )
   cmake "${cmake_options[@]}"
