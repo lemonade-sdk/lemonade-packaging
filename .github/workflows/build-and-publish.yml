@@ -258,8 +258,8 @@ jobs:
                            | grep -o '"total_commits"[[:space:]]*:[[:space:]]*[0-9]\{1,\}' \
                            | head -1 | grep -o '[0-9]\{1,\}$')" || new_commits=''
             if [[ ! $new_commits =~ ^[0-9]+$ ]]; then
-              echo "::warning::could not count the commits on release-v${new_date} (got '${new_commits:-nothing}'); building what is committed (${cur_date}.${cur_commits})"
-              exit 0
+              echo "::error::could not count the commits on release-v${new_date} (got '${new_commits:-nothing}'); building what is committed (${cur_date}.${cur_commits})"
+              exit 1
             fi
             echo "Newest ${UPSTREAM_REPO} release branch: release-v${new_date}, ${new_commits} commit(s) past the cut."
           fi
