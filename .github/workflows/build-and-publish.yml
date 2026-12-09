@@ -359,7 +359,16 @@ jobs:
                          || echo "database absent — repo-add will create: $db"
           # -p: do not replace a newer version that is already published
           # -R: delete archives that this run supersedes, so the tree does not grow forever
-          LC_ALL=C repo-add -p -R "$db" "$target"/*.pkg.tar.*
+          # One archive per call: the glob is expanded up front, so it still lists archives
+          # that -R deletes while an earlier one is added. Skip exactly those; any other
+          # repo-add error still fails the step.
+          for pkg in "$target"/*.pkg.tar.*; do
+            if [[ ! -e "$pkg" ]]; then
+              echo "skipping ${pkg##*/}: already removed as superseded"
+              continue
+            fi
+            LC_ALL=C repo-add -p -R "$db" "$pkg"
+          done
           # repo-add leaves .old backups of the previous database; never publish those.
           find site -name '*.old' -delete
           # Put the published bytes back whenever repo-add produced the same entries, so an
