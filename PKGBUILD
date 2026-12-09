@@ -37,7 +37,7 @@ makedepends=(
   libcap
   libdrm
   libwebsockets
-  mbedtls
+  openssl
   ninja
   nlohmann-json
   nodejs-lts-krypton
@@ -92,7 +92,7 @@ package_lemonade-server-next() {
     libgcc
     libstdc++
     libwebsockets
-    mbedtls
+    openssl
     systemd-libs
     unzip
     zstd
